@@ -1,0 +1,6 @@
+{
+  "name": "VNW Pharma",
+  "description": "Science-backed pharmaceutical formulations for skin and hair. Explore the VNW Pharma product catalog, active ingredient research, and wholesale enquiry portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

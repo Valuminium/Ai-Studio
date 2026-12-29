@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-vnw-canvas: #f4fafc;
+  --color-vnw-surface: #ffffff;
+  --color-vnw-tint: #e8f3f6;
+  --color-vnw-ink: #0b2530;
+  --color-vnw-muted: #426673;
+  --color-vnw-line: rgba(11, 37, 48, 0.1);
+  --color-vnw-teal: #007d94;
+  --color-vnw-teal-dark: #006173;
+  --color-vnw-emerald: #009c82;
+  --color-vnw-deep: #071d26;
+  --color-vnw-deep-surface: #0d2b37;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-vnw-canvas);
+    color: var(--color-vnw-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--color-vnw-canvas);
+    color: var(--color-vnw-ink);
+  }
+
+  h1, h2, .font-display {
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes vnw-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-vnw-marquee {
+  display: flex;
+  width: max-content;
+  animation: vnw-marquee 28s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-vnw-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-vnw-marquee {
+    animation: none;
+  }
+}
